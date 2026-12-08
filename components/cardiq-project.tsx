@@ -14,7 +14,7 @@ export function CardIQProject({ children, projectCount }: { children: ReactNode,
     <div className="grid items-start gap-6 min-[761px]:grid-cols-2">
       <div className="cover">
         <img src="/cardiq/rewards-explorer.webp" alt="CardIQ rewards explorer with the headline Find the card that fits your spend" width="1200" height="596"/>
-        <span>01 / {projectCount}</span>
+        <span>02 / {projectCount}</span>
       </div>
       <div>
         <div className="category !mt-0">Product Management | FinTech | Product Analytics</div>

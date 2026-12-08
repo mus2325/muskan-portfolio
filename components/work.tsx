@@ -1,6 +1,7 @@
 import { ArrowUpRight, Award } from 'lucide-react'
 import { VpatScoringDemo } from './vpat-scoring-demo'
 import { CardIQProject } from './cardiq-project'
+import { TrustAIProject } from './trustai-project'
 
 const featured = [
   {id:'coursewise',type:'Product design', title:'Coursewise', text:'I built a prototype to help students discover courses and turn their choices into a semester plan.', link:'Try Coursewise', url:'https://delay-foil-44706164.figma.site'},
@@ -22,15 +23,19 @@ function Heading({id,number,title,side}:{id:string,number:string,title:string,si
   return <div className="section-heading"><div><span className="section-num" aria-hidden="true">/{number}</span><h2 id={id} tabIndex={-1}>{title}</h2></div><span className="small-label">{side}</span></div>
 }
 export function FeaturedWork() {
-  const projectCount = String(featured.length + 1).padStart(2, '0')
+  const projectCount = String(featured.length + 2).padStart(2, '0')
   return <section className="block" aria-labelledby="featured">
     <Heading id="featured" number="01" title="Featured work" side={`Selected projects (${projectCount})`}/>
+    <TrustAIProject projectCount={projectCount}>
+      <ProjectLink url="https://trustai-intelligence.vercel.app" label="Try the TrustAI demo"/>
+      <ProjectLink url="https://github.com/mus2325/trustai-intelligence" label="View TrustAI on GitHub"/>
+    </TrustAIProject>
     <CardIQProject projectCount={projectCount}>
       <ProjectLink url="https://cardiq-intelligence.vercel.app" label="Try the CardIQ demo"/>
       <ProjectLink url="https://github.com/mus2325/cardiq-intelligence" label="View CardIQ on GitHub"/>
     </CardIQProject>
     <div className="features">{featured.map((p,i)=><article key={p.id} aria-labelledby={p.id}>
-      <div className="cover"><img src={`/cover-${i}.webp`} alt="" width="848" height="421"/><span>0{i+2} / {projectCount}</span></div>
+      <div className="cover"><img src={`/cover-${i}.webp`} alt="" width="848" height="421"/><span>0{i+3} / {projectCount}</span></div>
       <div className="category">{p.type}</div><h3 id={p.id} tabIndex={-1}>{p.title}</h3>
       {p.award&&<div className="award"><Award size={16} aria-hidden="true"/>{p.award}</div>}
       <p>{p.text}</p><ProjectLink url={p.url} label={p.link}/>
